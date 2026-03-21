@@ -7,6 +7,19 @@ local StarterGui = game:GetService("StarterGui")
 local player = Players.LocalPlayer
 local PlaceID = game.PlaceId
 
+repeat task.wait() until game:IsLoaded()
+
+if game.Players.LocalPlayer.Team == nil then
+    local args = {
+        [1] = "Marines"
+    }
+
+    game:GetService("ReplicatedStorage")
+        :WaitForChild("Remotes")
+        :WaitForChild("CommF_")
+        :InvokeServer(unpack(args))
+end
+
 --// GUI
 local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
 ScreenGui.Name = "IdleHopUI"
